@@ -144,3 +144,4 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:6px}
 .s4 .step:nth-child(3){background:#fff;color:var(--ink);border-color:var(--line)}.s4 .step:nth-child(3) a{color:var(--pink-ink)}.s4 .who{color:var(--pink)}
 nav .links a.help{background:var(--pink);color:#fff;font-weight:700}nav .links a.help:hover,nav .links a.help:focus-visible{background:var(--pink-ink);color:#fff}
 nav .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}nav .brand .logo{flex:none}
+nav .brand{font-size:23px;gap:12px}
