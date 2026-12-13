@@ -2,7 +2,7 @@
 // Stropy úhrad v Kč. Po vydání vyhlášky pro rok 2027 upravte čísla a štítek.
 const STROPY = {
   '2026': {one: 380, two: 335, three: 335, food: 290, lunch: 135, pozn: 'stropy platné v roce 2026'},
-  '2027': {one: 410, two: 360, three: 335, food: 315, lunch: 145, pozn: 'návrh MPSV pro rok 2027, zatím nevydaný'}
+  '2027': {one: 410, two: 360, three: 335, food: 315, lunch: 145, pozn: 'návrh ministerstva práce pro rok 2027, zatím nevydaný'}
 };
 
 const kc = n => Math.round(n).toLocaleString('cs-CZ') + ' Kč';
@@ -16,14 +16,14 @@ const D = {
   vraceni: ['Výzva k vrácení peněz', 'vraceni'],
   dar: ['Dovolání se neplatnosti daru', 'dar'],
   stiznost: ['Stížnost domovu', 'stiznost'],
-  prezkum: ['Žádost o přezkum u MPSV', 'prezkum'],
+  prezkum: ['Žádost o přezkum u ministerstva práce', 'prezkum'],
   ombudsman: ['Podnět ombudsmanovi', 'ombudsman']
 };
 const svg = p => `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const SCHEMATA = [
   {id: 'prijeti', q: 'Chtěli po vás peníze za přijetí?', t: 'Dar za přijetí',
    ico: svg('<rect x="10" y="26" width="44" height="28" rx="3"/><rect x="6" y="18" width="52" height="10" rx="2"/><path d="M32 18v36"/><path d="M32 18c-4-8-14-10-14-3s10 3 14 3c4 0 14 4 14-3s-10-5-14 3z"/>'),
-   jak: '„Sponzorský dar“, „vstupní poplatek“ nebo posun v pořadníku. Platí se na účet domova nebo nadace.', proc: 'Přijetí do služby nelze podmínit platbou. Inspekce MPSV to v roce 2023 vyhodnotila jako porušení zákona.', co: 'Darovací smlouvu, výpis platby, e-maily, svědka rozhovoru.', docs: ['dar', 'stiznost', 'prezkum'], blok: 'prijeti'},
+   jak: '„Sponzorský dar“, „vstupní poplatek“ nebo posun v pořadníku. Platí se na účet domova nebo nadace.', proc: 'Přijetí do služby nelze podmínit platbou. Inspekce ministerstva práce to v roce 2023 vyhodnotila jako porušení zákona.', co: 'Darovací smlouvu, výpis platby, e-maily, svědka rozhovoru.', docs: ['dar', 'stiznost', 'prezkum'], blok: 'prijeti'},
   {id: 'strop', q: 'Platíte za ubytování a stravu víc než strop?', t: 'Úhrada nad strop',
    ico: svg('<path d="M6 22h52" stroke-dasharray="6 5"/><rect x="12" y="30" width="10" height="24"/><rect x="27" y="14" width="10" height="40" fill="currentColor" fill-opacity=".25"/><rect x="42" y="34" width="10" height="20"/><path d="M6 54h52"/>'),
    jak: 'Úhrada za ubytování nebo stravu je vyšší než strop na den. Spočítat si to můžete v kalkulačce výše.', proc: 'Přímo překračuje vyhlášku č. 505/2006 Sb.', co: 'Smlouvu, ceník, měsíční vyúčtování.', docs: ['rozpis', 'vraceni', 'stiznost', 'prezkum'], blok: 'strop'},
@@ -32,7 +32,7 @@ const SCHEMATA = [
    jak: 'Povinný paušál, praní, úklid, hygiena nebo podávání jídla účtované navíc.', proc: 'Jde o základní činnosti, které pokrývá úhrada a příspěvek na péči. Fakultativní služba musí být dobrovolná a skutečná.', co: 'Ceník, vyúčtování, popis toho, co se opravdu poskytuje.', docs: ['rozpis', 'vypoved', 'vraceni', 'stiznost', 'prezkum'], blok: 'pausal'},
   {id: 'subjekt', q: 'Posíláte peníze nadaci, spolku nebo firmě?', t: 'Platby propojenému subjektu',
    ico: svg('<path d="M6 54V28l12-8 12 8v26z"/><path d="M34 54V20l12-8 12 8v34z"/><path d="M14 54v-10h8v10M42 54v-10h8v10"/><path d="M22 14c6-8 16-8 22-2"/><path d="M44 6v6h-6"/>'),
-   jak: '„Nájem“, „členský příspěvek“, „dar nadaci“ nebo služby sesterské firmy.', proc: 'Obchází stropy přes jiné IČO. To, za co se platí, už pokrývá úhrada.', co: 'Výpisy plateb, smlouvy s tím subjektem, vazby v obchodním rejstříku.', docs: ['vypoved', 'vraceni', 'stiznost', 'prezkum'], blok: 'subjekt', pozn: 'Výzvu k vrácení pošlete domovu i tomu subjektu.'},
+   jak: '„Nájem“, „členský příspěvek“, „dar nadaci“ nebo služby sesterské firmy.', proc: 'Obchází stropy přes jinou firmu nebo nadaci. To, za co se platí, už pokrývá úhrada.', co: 'Výpisy plateb, smlouvy s tím subjektem, vazby v obchodním rejstříku.', docs: ['vypoved', 'vraceni', 'stiznost', 'prezkum'], blok: 'subjekt', pozn: 'Výzvu k vrácení pošlete domovu i tomu subjektu.'},
   {id: 'zdravotni', q: 'Platíte za léky, sestry nebo pomůcky?', t: 'Doplatky za zdravotní péči',
    ico: svg('<rect x="8" y="22" width="48" height="20" rx="10" transform="rotate(-35 32 32)"/><path d="M26 41l12-17" /><path d="M46 8v12M40 14h12"/>'),
    jak: 'Ošetřovatelská péče, podávání léků, pomůcky na poukaz.', proc: 'Hradí je zdravotní pojišťovna.', co: 'Vyúčtování, poukazy, výpis z pojišťovny.', docs: ['vraceni', 'stiznost'], blok: 'zdravotni', pozn: 'Napište také své zdravotní pojišťovně.'},
