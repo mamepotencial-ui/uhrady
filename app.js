@@ -60,7 +60,7 @@ function calc() {
 
   let h = `<div>Za měsíc můžete navíc platit až</div>
     <div class="big ${mesicne + jedno > 0 ? 'over' : 'ok'}">${kc(mesicne)}</div>
-    <div class="note" style="color:#c4d9df">Strop: ${dny} × (${ub} + ${st}) Kč = ${kc(strop)}, ${s.pozn}.</div>
+    <div class="note">Strop: ${dny} × (${ub} + ${st}) Kč = ${kc(strop)}, ${s.pozn}.</div>
     <div class="bars">${bar('Zákonný strop za ubytování a stravu', strop, '')}${bar('Platíte celkem', plat + jine, 'pay')}</div><ul>`;
   if (nad > 0) h += `<li>Úhrada je o <b>${kc(nad)}</b> vyšší než strop. Jde o <a href="#sch-strop">úhradu nad strop</a>.</li>`;
   else if (plat > 0) h += `<li>Úhrada za ubytování a stravu je v rámci stropu.</li>`;
