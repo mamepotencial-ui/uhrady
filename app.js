@@ -12,30 +12,33 @@ const pick = name => document.querySelector(`input[name="${name}"]:checked`)?.va
 // Dopisy: název a kotva na stránce vzory.html
 const D = {
   rozpis: ['Žádost o rozpis plateb', 'rozpis'],
+  vypoved: ['Výpověď smlouvy o nadstandardu', 'vypoved'],
   vraceni: ['Výzva k vrácení peněz', 'vraceni'],
-  podnet: ['Podnět ke kontrole domova', 'podnet'],
+  dar: ['Dovolání se neplatnosti daru', 'dar'],
+  stiznost: ['Stížnost domovu', 'stiznost'],
+  prezkum: ['Žádost o přezkum u MPSV', 'prezkum'],
   ombudsman: ['Podnět ombudsmanovi', 'ombudsman']
 };
 const svg = p => `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const SCHEMATA = [
   {id: 'prijeti', q: 'Chtěli po vás peníze za přijetí?', t: 'Dar za přijetí',
    ico: svg('<rect x="10" y="26" width="44" height="28" rx="3"/><rect x="6" y="18" width="52" height="10" rx="2"/><path d="M32 18v36"/><path d="M32 18c-4-8-14-10-14-3s10 3 14 3c4 0 14 4 14-3s-10-5-14 3z"/>'),
-   jak: '„Sponzorský dar“, „vstupní poplatek“ nebo posun v pořadníku. Platí se na účet domova nebo nadace.', proc: 'Přijetí do služby nelze podmínit platbou. Inspekce MPSV to v roce 2023 vyhodnotila jako porušení zákona.', co: 'Darovací smlouvu, výpis platby, e-maily, svědka rozhovoru.', docs: ['vraceni', 'podnet'], blok: 'prijeti'},
+   jak: '„Sponzorský dar“, „vstupní poplatek“ nebo posun v pořadníku. Platí se na účet domova nebo nadace.', proc: 'Přijetí do služby nelze podmínit platbou. Inspekce MPSV to v roce 2023 vyhodnotila jako porušení zákona.', co: 'Darovací smlouvu, výpis platby, e-maily, svědka rozhovoru.', docs: ['dar', 'stiznost', 'prezkum'], blok: 'prijeti'},
   {id: 'strop', q: 'Platíte za ubytování a stravu víc než strop?', t: 'Úhrada nad strop',
    ico: svg('<path d="M6 22h52" stroke-dasharray="6 5"/><rect x="12" y="30" width="10" height="24"/><rect x="27" y="14" width="10" height="40" fill="currentColor" fill-opacity=".25"/><rect x="42" y="34" width="10" height="20"/><path d="M6 54h52"/>'),
-   jak: 'Úhrada za ubytování nebo stravu je vyšší než strop na den. Spočítat si to můžete v kalkulačce výše.', proc: 'Přímo překračuje vyhlášku č. 505/2006 Sb.', co: 'Smlouvu, ceník, měsíční vyúčtování.', docs: ['rozpis', 'vraceni', 'podnet'], blok: 'strop'},
+   jak: 'Úhrada za ubytování nebo stravu je vyšší než strop na den. Spočítat si to můžete v kalkulačce výše.', proc: 'Přímo překračuje vyhlášku č. 505/2006 Sb.', co: 'Smlouvu, ceník, měsíční vyúčtování.', docs: ['rozpis', 'vraceni', 'stiznost', 'prezkum'], blok: 'strop'},
   {id: 'pausal', q: 'Platíte paušál za praní, úklid nebo hygienu?', t: 'Povinné „fakultativní služby“',
    ico: svg('<rect x="12" y="6" width="40" height="52" rx="4"/><path d="M12 18h40"/><circle cx="20" cy="12" r="1.5" fill="currentColor"/><circle cx="32" cy="38" r="12"/><path d="M24 40c4-3 6 3 10 0s5-2 6-1"/>'),
-   jak: 'Povinný paušál, praní, úklid, hygiena nebo podávání jídla účtované navíc.', proc: 'Jde o základní činnosti, které pokrývá úhrada a příspěvek na péči. Fakultativní služba musí být dobrovolná a skutečná.', co: 'Ceník, vyúčtování, popis toho, co se opravdu poskytuje.', docs: ['rozpis', 'vraceni', 'podnet'], blok: 'pausal'},
+   jak: 'Povinný paušál, praní, úklid, hygiena nebo podávání jídla účtované navíc.', proc: 'Jde o základní činnosti, které pokrývá úhrada a příspěvek na péči. Fakultativní služba musí být dobrovolná a skutečná.', co: 'Ceník, vyúčtování, popis toho, co se opravdu poskytuje.', docs: ['rozpis', 'vypoved', 'vraceni', 'stiznost', 'prezkum'], blok: 'pausal'},
   {id: 'subjekt', q: 'Posíláte peníze nadaci, spolku nebo firmě?', t: 'Platby propojenému subjektu',
    ico: svg('<path d="M6 54V28l12-8 12 8v26z"/><path d="M34 54V20l12-8 12 8v34z"/><path d="M14 54v-10h8v10M42 54v-10h8v10"/><path d="M22 14c6-8 16-8 22-2"/><path d="M44 6v6h-6"/>'),
-   jak: '„Nájem“, „členský příspěvek“, „dar nadaci“ nebo služby sesterské firmy.', proc: 'Obchází stropy přes jiné IČO. To, za co se platí, už pokrývá úhrada.', co: 'Výpisy plateb, smlouvy s tím subjektem, vazby v obchodním rejstříku.', docs: ['vraceni', 'podnet'], blok: 'subjekt', pozn: 'Výzvu pošlete domovu i tomu subjektu.'},
+   jak: '„Nájem“, „členský příspěvek“, „dar nadaci“ nebo služby sesterské firmy.', proc: 'Obchází stropy přes jiné IČO. To, za co se platí, už pokrývá úhrada.', co: 'Výpisy plateb, smlouvy s tím subjektem, vazby v obchodním rejstříku.', docs: ['vypoved', 'vraceni', 'stiznost', 'prezkum'], blok: 'subjekt', pozn: 'Výzvu k vrácení pošlete domovu i tomu subjektu.'},
   {id: 'zdravotni', q: 'Platíte za léky, sestry nebo pomůcky?', t: 'Doplatky za zdravotní péči',
    ico: svg('<rect x="8" y="22" width="48" height="20" rx="10" transform="rotate(-35 32 32)"/><path d="M26 41l12-17" /><path d="M46 8v12M40 14h12"/>'),
-   jak: 'Ošetřovatelská péče, podávání léků, pomůcky na poukaz.', proc: 'Hradí je zdravotní pojišťovna.', co: 'Vyúčtování, poukazy, výpis z pojišťovny.', docs: ['vraceni'], blok: 'zdravotni', pozn: 'Napište také své zdravotní pojišťovně.'},
+   jak: 'Ošetřovatelská péče, podávání léků, pomůcky na poukaz.', proc: 'Hradí je zdravotní pojišťovna.', co: 'Vyúčtování, poukazy, výpis z pojišťovny.', docs: ['vraceni', 'stiznost'], blok: 'zdravotni', pozn: 'Napište také své zdravotní pojišťovně.'},
   {id: 'registrace', q: 'Je zařízení zapsané v registru sociálních služeb?', t: 'Neregistrovaná služba',
    ico: svg('<rect x="10" y="6" width="36" height="48" rx="3"/><path d="M18 18h20M18 26h20M18 34h10"/><circle cx="44" cy="44" r="10"/><path d="M51 51l7 7"/><path d="M41 41l6 6M47 41l-6 6"/>'),
-   jak: '„Senior rezidence“ nebo „péče“, která v <a href="https://portal.gov.cz/sluzby-vs/vypis-z-registru-poskytovatelu-socialnich-sluzeb-S12091">registru poskytovatelů</a> není.', proc: 'Stropy tu neplatí, ale poskytovat sociální službu bez registrace je přestupek.', co: 'Smlouvu, popis péče, kdo ji poskytuje.', docs: ['podnet'], blok: 'registrace', pozn: 'Výzvu k vrácení neposílejte, napište nám.'}
+   jak: '„Senior rezidence“ nebo „péče“, která v <a href="https://portal.gov.cz/sluzby-vs/vypis-z-registru-poskytovatelu-socialnich-sluzeb-S12091">registru poskytovatelů</a> není.', proc: 'Stropy tu neplatí, ale poskytovat sociální službu bez registrace je přestupek.', co: 'Smlouvu, popis péče, kdo ji poskytuje.', docs: [], blok: 'registrace', pozn: 'Podejte podnět krajskému úřadu, který služby registruje, a napište nám. Výzvu k vrácení peněz neposílejte.'}
 ];
 
 const sch = document.getElementById('schemes');
@@ -43,7 +46,7 @@ if (sch) sch.innerHTML = SCHEMATA.map(s => `<article class="sch" id="sch-${s.id}
   <div class="ico">${s.ico}</div><h3>${s.q}</h3><div class="kind">${s.t}</div>
   <dl><dt>Jak to poznáte</dt><dd>${s.jak}</dd><dt>Proč to není v pořádku</dt><dd>${s.proc}</dd>
   <dt>Co si schovat</dt><dd>${s.co}</dd>
-  <dt>Co poslat</dt><dd><ol class="docs">${s.docs.map(k => `<li><a href="vzory.html#${D[k][1]}">${D[k][0]}</a></li>`).join('')}</ol>${s.pozn ? `<div class="note">${s.pozn}</div>` : ''}</dd></dl></article>`).join('');
+  <dt>Co poslat</dt><dd>${s.docs.length ? `<ol class="docs">${s.docs.map(k => `<li><a href="vzory.html#${D[k][1]}">${D[k][0]}</a></li>`).join('')}</ol>` : ''}${s.pozn ? `<div class="note">${s.pozn}</div>` : ''}</dd></dl></article>`).join('');
 
 const out = document.getElementById('out');
 function calc() {

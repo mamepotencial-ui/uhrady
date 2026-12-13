@@ -110,6 +110,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}
 
 /* anonymity steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;border-radius:12px;overflow:hidden}
+.steps.s4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 @media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
 .step{padding:22px}
 .step{background:#fff;border:1px solid var(--line)}.step:nth-child(3){background:var(--pink);color:#fff;border-color:var(--pink)}.step:nth-child(3) a{color:#fff}
@@ -140,3 +141,4 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 footer h3{font-size:17px}
 footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:6px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+.s4 .step:nth-child(3){background:#fff;color:var(--ink);border-color:var(--line)}.s4 .step:nth-child(3) a{color:var(--pink-ink)}.s4 .who{color:var(--pink)}
